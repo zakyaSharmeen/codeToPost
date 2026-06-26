@@ -1,0 +1,20 @@
+name = "project3-backend"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[d1_databases]]
+binding = "project3_buildpost"
+database_name = "project3-buildpost"
+database_id = "d9fc67b5-d675-42f1-8aff-ba137ef13e8b"
+
+[[queues.producers]]
+binding = "AI_QUEUE"
+queue = "project3-queue"
+
+[[queues.consumers]]
+queue = "project3-queue"
+max_batch_size = 1
+max_retries = 3
+

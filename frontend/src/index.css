@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ── Design tokens ── */
+:root {
+  /* Surfaces */
+  --c-bg:             #F8F6F1;
+  --c-bg2:            #EEEAE2;
+  --c-surface:        #FFFFFF;
+  --c-border:         #E2DDD6;
+  --c-border-strong:  #C8C2B8;
+
+  /* Text */
+  --c-ink:            #1C1A17;
+  --c-ink2:           #3D3A35;
+  --c-muted:          #6B6560;
+  --c-faint:          #9E9890;
+
+  /* Accent — rust / burnt orange */
+  --c-rust:           #C2410C;
+  --c-rust-hover:     #9A3408;
+  --c-rust-bg:        #FEF3EE;
+
+  /* Semantic states */
+  --c-pass:           #15803D;
+  --c-pass-bg:        #F0FDF4;
+  --c-fail:           #B91C1C;
+  --c-fail-bg:        #FEF2F2;
+
+  /* Sidebar (dark in both themes) */
+  --c-sidebar:        #1C1A17;
+  --c-sidebar-border: #2E2B27;
+  --c-sidebar-ink:    #F8F6F1;
+  --c-sidebar-muted:  #6B6560;
+  --c-sidebar-faint:  #3D3A35;
+
+  /* Code blocks */
+  --c-code-bg:        #1E1C1A;
+  --c-code-text:      #E8E4DC;
+}
+
+[data-theme="dark"] {
+  --c-bg:             #131211;
+  --c-bg2:            #1C1A17;
+  --c-surface:        #1E1C1A;
+  --c-border:         #2E2B27;
+  --c-border-strong:  #3D3A35;
+
+  --c-ink:            #F8F6F1;
+  --c-ink2:           #E8E4DC;
+  --c-muted:          #9E9890;
+  --c-faint:          #6B6560;
+
+  --c-rust:           #EA580C;
+  --c-rust-hover:     #C2410C;
+  --c-rust-bg:        #1F0C05;
+
+  --c-pass:           #16A34A;
+  --c-pass-bg:        #052010;
+  --c-fail:           #DC2626;
+  --c-fail-bg:        #1F0505;
+
+  --c-sidebar:        #0D0C0B;
+  --c-sidebar-border: #1C1A17;
+  --c-sidebar-ink:    #F8F6F1;
+  --c-sidebar-muted:  #6B6560;
+  --c-sidebar-faint:  #1C1A17;
+
+  --c-code-bg:        #0D0C0B;
+  --c-code-text:      #E8E4DC;
+}
+
+/* ── Base ── */
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: #FDDEC8;
+  color: #1C1A17;
+}
+
+/* ── Step rail connector line ── */
+.step-rail { position: relative; }
+.step-rail::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: var(--c-sidebar-faint);
+}
